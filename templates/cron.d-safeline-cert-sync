@@ -1,0 +1,2 @@
+# 雷池证书与 /etc/openresty/ssl 对齐（acme 续期钩子之外的兜底，由 install-openresty.sh 生成）
+17 4 * * * root @@STATE_DIR@@/safeline-renewal/renew-hook.sh --all >> /var/log/safeline-cert-sync.cron.log 2>&1

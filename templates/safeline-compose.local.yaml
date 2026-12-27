@@ -1,0 +1,19 @@
+networks:
+  safeline-ce: !override
+    name: safeline-ce
+    external: true
+
+services:
+  mgt:
+    environment:
+      SUBNET_PREFIX: ${SUBNET_PREFIX:?SUBNET_PREFIX required}
+      DETECTOR_MGMT_TOKEN: ${DETECTOR_MGMT_TOKEN:?DETECTOR_MGMT_TOKEN required}
+  detect:
+    environment:
+      DETECTOR_MGMT_TOKEN: ${DETECTOR_MGMT_TOKEN:?DETECTOR_MGMT_TOKEN required}
+  fvm:
+    environment:
+      DETECTOR_MGMT_TOKEN: ${DETECTOR_MGMT_TOKEN:?DETECTOR_MGMT_TOKEN required}
+  luigi:
+    environment:
+      DETECTOR_MGMT_TOKEN: ${DETECTOR_MGMT_TOKEN:?DETECTOR_MGMT_TOKEN required}

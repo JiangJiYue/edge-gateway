@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenResty edge gateway (nginx)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=forking
+PIDFile=@@PREFIX@@/nginx/logs/nginx.pid
+ExecStartPre=@@PREFIX@@/bin/openresty -t -p @@PREFIX@@/nginx/ -c @@PREFIX@@/nginx/conf/nginx.conf
+ExecStart=@@PREFIX@@/bin/openresty -p @@PREFIX@@/nginx/ -c @@PREFIX@@/nginx/conf/nginx.conf
+ExecReload=@@PREFIX@@/bin/openresty -s reload
+ExecStop=@@PREFIX@@/bin/openresty -s stop
+TimeoutStopSec=10
+KillMode=mixed
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

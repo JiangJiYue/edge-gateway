@@ -1,0 +1,28 @@
+# 边缘网关拓扑账本（唯一事实来源，install-openresty.sh 按此渲染配置并同步雷池）
+#
+# 本文件是**示例拓扑**：域名一律用 example.com 的保留子域，IP 用文档保留网段。
+# 真实环境请复制成 topology.local.tsv 再改（该文件不入库，脚本优先读取它）：
+#   cp topology.tsv topology.local.tsv && vi topology.local.tsv
+# 环境相关取值（公网 IP/端口、本机内网 IP、各后端地址）放在同目录 local.env，
+# 参考 local.env.example。详见 README「示例值与本地覆盖」。
+#
+# 列（TAB 分隔，`#` 开头为注释）：
+#   domain        域名
+#   role          分流方式
+#                   waf      明文 301 -> HTTPS；SNI 送雷池；雷池上游 = origin
+#                   adapter  明文 301 -> HTTPS；SNI 送雷池；雷池上游 = <LAN>:adapter_port
+#                            真实路径分流写在本仓库 templates/adapters/<profile>.conf
+#                   direct   不进 SNI 分流（走默认 8443 vhost），OpenResty 直连 origin，不建雷池站点
+#   origin        waf 角色：container:<容器名>:<端口>；adapter 角色：主上游（仅说明）；
+#                 direct 角色：完整 URL
+#   adapter_port  adapter 角色必填：雷池回源到本机适配层的端口
+#   dns_provider  acme DNS-01 插件：dns_ali（阿里云）| dns_gd_v3（GoDaddy PAT / Key+Secret）
+#   profile       模板名：templates/routes/<profile>.conf 与 templates/adapters/<profile>.conf
+#
+domain	role	origin	adapter_port	dns_provider	profile
+app-a.example.com	waf	container:app-a:9001	-	dns_ali	app-a
+app-b.example.com	waf	container:app-b:9002	-	dns_ali	app-b
+tunnel.example.com	adapter	192.0.2.10:9101	18081	dns_gd_v3	tunnel
+files.example.com	adapter	192.0.2.10:9105	18082	dns_ali	zfile
+panel.example.com	adapter	192.0.2.10:9106	18083	dns_ali	1panel
+admin.example.com	direct	https://127.0.0.1:9443	-	dns_ali	waf

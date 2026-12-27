@@ -1,0 +1,31 @@
+# 本地覆盖：真实拓扑与环境取值，绝不上传
+/topology.local.tsv
+/local.env
+
+# 凭据与运行时数据（只存在于服务器 /opt/edge-gateway 根目录）
+/.env
+/gateway.env
+/api-token
+/edge-gateway.env
+/safeline/
+/safeline-renewal/
+*.pem
+*.key
+
+# 归档里的一次性产物（脚本本身要留，日志/备份/导出不要）
+archive/**/*.log
+archive/**/*.bak
+archive/**/*.tgz
+archive/**/*.tar.gz
+archive/**/*.zip
+archive/**/*.sql
+archive/**/*.sql.gz
+archive/**/*.pid
+
+# 系统与工具垃圾
+.DS_Store
+__pycache__/
+*.py[cod]
+*.swp
+.idea/
+.vscode/
